@@ -13,7 +13,9 @@ config :babylon,
 
 # Configures the endpoint
 config :babylon, BabylonWeb.Endpoint,
-  url: [host: "localhost"],
+  http: [ip: {127, 0, 0, 1}, port: 10_000 + :rand.uniform(45_000)],
+  server: true,
+  secret_key_base: :crypto.strong_rand_bytes(32),
   adapter: Bandit.PhoenixAdapter,
   render_errors: [
     formats: [html: BabylonWeb.ErrorHTML, json: BabylonWeb.ErrorJSON],
