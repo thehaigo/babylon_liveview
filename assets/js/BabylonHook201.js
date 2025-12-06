@@ -15,7 +15,14 @@ const BabylonHook201 = {
     });
 
     box.position.y = 0.5;
-    box.rotation.y = Math.PI / 4;
+    const roof = BABYLON.MeshBuilder.CreateCylinder("roof", {
+      diameter: 1.3,
+      height: 1.2,
+      tessellation: 3,
+    });
+    roof.scaling.x = 0.75;
+    roof.rotation.z = Math.PI / 2;
+    roof.position.y = 1.22;
 
     engine.runRenderLoop(() => {
       scene.render();
