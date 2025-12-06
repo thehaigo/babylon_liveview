@@ -14,6 +14,9 @@ const BabylonHook201 = {
       height: 10,
     });
 
+    box.position.y = 0.5;
+    box.rotation.y = Math.PI / 4;
+
     engine.runRenderLoop(() => {
       scene.render();
     });
