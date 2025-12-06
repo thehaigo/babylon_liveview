@@ -19,6 +19,7 @@ defmodule BabylonWeb.Router do
 
     live "/", HomeLive
     live "/ch101", Ch101Live
+    live "/ch103", Ch103Live
   end
 
   # Other scopes may use custom stacks.
