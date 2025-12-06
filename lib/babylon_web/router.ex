@@ -17,7 +17,8 @@ defmodule BabylonWeb.Router do
   scope "/", BabylonWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    live "/", HomeLive
+    live "/ch101", Ch101Live
   end
 
   # Other scopes may use custom stacks.
