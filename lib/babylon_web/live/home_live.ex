@@ -8,6 +8,7 @@ defmodule BabylonWeb.HomeLive do
         <.button navigate={~p"/ch101"}>Chapter1-01</.button>
         <.button navigate={~p"/ch103"}>Chapter1-03</.button>
         <.button navigate={~p"/ch201"}>Chapter2-01</.button>
+        <.button navigate={~p"/ch203"}>Chapter2-03</.button>
       </div>
     </Layouts.app>
     """
