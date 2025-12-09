@@ -10,6 +10,15 @@ const BabylonHook201 = {
     const box = buildBox(scene, "box");
     const roof = buildRoof(scene, "roof");
 
+    const house = BABYLON.Mesh.MergeMeshes(
+      [box, roof],
+      true, // disposeSource
+      false, // allow32BitsIndices
+      null, // meshSubclass
+      false, // subdivideWithSubMeshes
+      true // multiMultiMaterials
+    );
+
     engine.runRenderLoop(() => {
       scene.render();
     });
