@@ -16,14 +16,23 @@ const BabylonHook201 = {
     groundMat.diffuseColor = new BABYLON.Color3(0, 1, 0);
     ground.material = groundMat;
 
-    const box = BABYLON.MeshBuilder.CreateBox("box", {});
+    const faceUV = [];
+    faceUV[0] = new BABYLON.Vector4(0.6, 0.0, 1.0, 1.0); //rear face
+    faceUV[1] = new BABYLON.Vector4(0.0, 0.0, 0.4, 1.0); //front face
+    faceUV[2] = new BABYLON.Vector4(0.4, 0, 0.6, 1.0); //right side
+    faceUV[3] = new BABYLON.Vector4(0.4, 0, 0.6, 1.0); //left side
+
+    const box = BABYLON.MeshBuilder.CreateBox("box", {
+      width: 2,
+      faceUV: faceUV,
+      wrap: true,
+    });
     box.position.y = 0.5;
 
     const boxMat = new BABYLON.StandardMaterial("boxMat");
     boxMat.diffuseTexture = new BABYLON.Texture(
-      "https://www.babylonjs-playground.com/textures/floor.png"
+      "https://assets.babylonjs.com/environments/semihouse.png"
     );
-
     box.material = boxMat;
 
     const roof = BABYLON.MeshBuilder.CreateCylinder("roof", {
@@ -32,6 +41,7 @@ const BabylonHook201 = {
       tessellation: 3,
     });
     roof.scaling.x = 0.75;
+    roof.scaling.y = 2;
     roof.rotation.z = Math.PI / 2;
     roof.position.y = 1.22;
 
